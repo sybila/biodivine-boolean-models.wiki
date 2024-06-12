@@ -69,7 +69,26 @@ Finally, case studies do need to be somehow incorporated into the model presenta
 
 ## SCC decomposition in BBM/AEON
 
+One of the most important dynamical properties of logic-based models are strongly connected components (SCCs) of the state-transition graph, and especially bottom SCCs, so called attractors. Furthermore, these components can be partitioned by the *trap spaces* of the network into a so-called succession diagram that reveals the gradual commitment of the model towards a particular long-term behavior. These are complex problems, as the state-transition graph is exponential in the number of network variables. Consequently, they are often solved using symbolic or automated reasoning methods.
+
+Currently, AEON only supports computation of the network attractors. However, algorithms that facilitate [full symbolic SCC decomposition](https://link.springer.com/chapter/10.1007/978-3-031-30820-8_22) do exists. Furthermore, there are packages that identify trap spaces of a network, including the [succession diagram](https://github.com/jcrozum/biobalm).
+
+As such, as part of this goal, we aim to:
+ * Implement current state of the art symbolic SCC decomposition algorithm(s) and evaluate them on the BBM dataset.
+ * Incorporate the knowledge obtained from the succession diagram to accelerate SCC detection by pre-partitioning the network state space into independent blocks.
+ * Incorporate these methods into the AEON package to make them available to the BBM analysis pipelines (see below).
+
 ## Distribution of validated analysis data
+
+BBM is often used as a means for benchmarking and validating new tools or methods. Such use cases can be significantly accelerated by providing pre-computed and validated results of common analytical tasks, such as attractor or trap space detection. These tasks are often computationally intensive and may require additional commitment to study a particular tool in order to identify settings that achieve the best performance. Furthermore, these are problems where multiple independent tools can be used to cross-validate the tool output.
+
+In this goal, we aim to alleviate this problem by:
+ * Identifying common dynamical analysis tasks with share-able, machine-readable results (attractors, trap spaces, etc.).
+ * Propose automated workflow(s) that perform this analysis and produce a reproducible artifact with the results.
+ * These workflows should ideally exists for multiple tools where applicable.
+ * These workflows should also ideally produce a reproducible Jupyter notebook for each model where the problem can be solved within reasonable means that can be included in the case study section of the dataset.
+
+These problems are often hard to solve. As such, we should adopt a system where the results may not be necessarily available for each model, and do not need to be part of the CI/CD pipeline. However, similar to the case studies, they need to be reproducible and are expected to be re-run at least for each BBM edition.
 
 ## Incorporation of recent models
 
